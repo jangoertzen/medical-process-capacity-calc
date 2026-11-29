@@ -127,12 +127,12 @@ Der Router ist pfadbasiert (`/dashboard`, `/untersuchungen`, `/ressourcen`, `/sz
 
 ```bash
 npm install
-npm run dev        # Dev-Server auf http://localhost:5173
+npm run dev        # Dev-Server auf http://localhost:5180
 npm run build      # TypeScript-Check + Vite-Build
 npm run preview    # Produktions-Build vorschauen
 ```
 
-Hinweise: Es gibt keine automatisierten Tests; als Prüfung dienen `npm run lint` und `npx tsc -b`. Für neue Screenshots die App laufen lassen (Port 5173) und `node scripts/take-screenshots.mjs` ausführen.
+Hinweise: Es gibt keine automatisierten Tests; als Prüfung dienen `npm run lint` und `npx tsc -b`. Für neue Screenshots die App laufen lassen (Port 5180) und `node scripts/take-screenshots.mjs` ausführen.
 
 ---
 

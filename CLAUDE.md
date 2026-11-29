@@ -7,11 +7,11 @@ Deep dive on the model (formulas, scheduler, worked example, known limits): [`do
 ## Commands
 
 ```bash
-npm run dev        # Start dev server at localhost:5173
+npm run dev        # Start dev server at localhost:5180
 npm run build      # Type-check (tsc -b) then Vite build
 npm run preview    # Preview production build
 npm run lint       # ESLint 9 flat config (eslint.config.js); passes on a clean checkout
-node scripts/take-screenshots.mjs   # Regenerates docs/screenshots; expects the app on :5173
+node scripts/take-screenshots.mjs   # Regenerates docs/screenshots; expects the app on :5180
 ```
 
 There are no tests and no test runner. `npx tsc -b` and `npm run lint` are the only automated checks (both pass on a clean checkout).

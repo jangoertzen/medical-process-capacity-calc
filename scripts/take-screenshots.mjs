@@ -4,7 +4,7 @@ import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(__dirname, '../docs/screenshots');
-const BASE = 'http://localhost:5173';
+const BASE = 'http://localhost:5180';
 
 const PAGES = [
   { url: '/dashboard',       file: 'dashboard.png',       waitFor: 2000 },
