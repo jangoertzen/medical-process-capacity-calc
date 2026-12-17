@@ -1,0 +1,100 @@
+{
+  "title": "Anamnese-Bogen",
+  "description": "Bitte füllen Sie diesen Bogen vor Ihrem Termin aus.",
+  "logoPosition": "right",
+  "completedHtml": "<h3>Vielen Dank für das Ausfüllen.</h3><p>Ihre Angaben wurden übermittelt. Wir freuen uns auf Ihren Termin.</p>",
+  "karteitextHtmlTemplate": "<p><strong>Anamnese-Eintrag (Patient ausgefüllt)</strong></p><p>Hauptanliegen: $[text('hauptanliegen')]$</p><p>Beschwerdedauer: $[text('beschwerdedauer')]$</p><p>Schmerzintensität (NRS, 0–10): $[text('nrs')]$</p><p>$[iif({vorbehandlung} == true, 'Bisherige Behandlungen: ', '')]$$[text('vorbehandlung-text')]$</p><p>Aktuelle Medikation: $[text('medikation')]$</p>",
+  "pages": [
+    {
+      "name": "Stammdaten",
+      "title": "Ihre Daten",
+      "elements": [
+        {
+          "type": "academic-title",
+          "name": "$wfaPatientTitel$",
+          "shortTitle": "Titel",
+          "title": "Akademischer Titel"
+        },
+        {
+          "type": "text",
+          "name": "$wfaPatientVorname$",
+          "shortTitle": "Vorname",
+          "title": "Vorname",
+          "isRequired": true,
+          "startWithNewLine": false
+        },
+        {
+          "type": "text",
+          "name": "$wfaPatientNachname$",
+          "shortTitle": "Nachname",
+          "title": "Nachname",
+          "isRequired": true,
+          "startWithNewLine": false
+        },
+        {
+          "type": "birthdate",
+          "name": "$wfaPatientGeburtstag$",
+          "shortTitle": "Geburtsdatum",
+          "title": "Geburtsdatum",
+          "isRequired": true
+        }
+      ]
+    },
+    {
+      "name": "Anamnese",
+      "title": "Ihre Beschwerden",
+      "elements": [
+        {
+          "type": "comment",
+          "name": "hauptanliegen",
+          "shortTitle": "hauptanliegen",
+          "title": "Was ist Ihr Hauptanliegen?",
+          "isRequired": true
+        },
+        {
+          "type": "text",
+          "name": "beschwerdedauer",
+          "shortTitle": "beschwerdedauer",
+          "title": "Wie lange bestehen die Beschwerden bereits?",
+          "placeholder": "z. B. 3 Wochen, 2 Jahre"
+        },
+        {
+          "type": "text",
+          "name": "nrs",
+          "shortTitle": "nrs",
+          "title": "Wie stark sind Ihre Beschwerden im Moment? (0 = keine, 10 = unerträglich)",
+          "wfaInputType": "number",
+          "validators": [
+            { "type": "numeric", "text": "Bitte Zahl zwischen 0 und 10.", "minValue": 0, "maxValue": 10 }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Vorbehandlung",
+      "title": "Vorbehandlungen",
+      "elements": [
+        {
+          "type": "boolean",
+          "name": "vorbehandlung",
+          "shortTitle": "vorbehandlung",
+          "title": "Waren Sie deswegen bereits in Behandlung?"
+        },
+        {
+          "type": "comment",
+          "name": "vorbehandlung-text",
+          "shortTitle": "vorbehandlungText",
+          "title": "Wenn ja: bei wem und mit welchem Ergebnis?",
+          "visibleIf": "{vorbehandlung} = true"
+        },
+        {
+          "type": "comment",
+          "name": "medikation",
+          "shortTitle": "medikation",
+          "title": "Welche Medikamente nehmen Sie aktuell ein?",
+          "placeholder": "Name, Dosis, Häufigkeit"
+        }
+      ]
+    }
+  ]
+}

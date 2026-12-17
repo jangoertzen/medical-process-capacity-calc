@@ -1,0 +1,149 @@
+{
+  "title": "Beispiel: Gestaltung nur mit freigegebenen Mitteln",
+  "description": "Musterpraxis · Ort",
+  "logo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+  "logoWidth": "80px",
+  "logoHeight": "80px",
+  "showProgressBar": true,
+  "progressBarType": "pages",
+  "progressBarLocation": "belowheader",
+  "progressBarShowPageTitles": true,
+  "pageNextText": "Weiter",
+  "pagePrevText": "Zurück",
+  "completeText": "Absenden",
+  "showPreviewBeforeComplete": true,
+  "previewMode": "answeredQuestions",
+  "previewText": "Antworten prüfen",
+  "completedHtml": "<div style=\"border-top:6px solid #4a7c59;padding-top:12px\"><div style=\"font-family:Georgia,serif;font-size:1.4em;color:#1f2d3a;margin:0 0 6px\">Vielen Dank, Ihre Angaben sind angekommen.</div><div style=\"background:#eef5f0;border-left:5px solid #4a7c59;padding:12px 16px;border-radius:4px;color:#1f2d3a\">Wir melden uns innerhalb von zwei Werktagen.</div></div>",
+  "pages": [
+    {
+      "name": "anliegen",
+      "title": "1 - Ihr Anliegen",
+      "elements": [
+        {
+          "type": "html",
+          "name": "kopfband",
+          "html": "<div style=\"border-top:6px solid #4a7c59;background:#eef5f0;padding:14px 18px;border-radius:6px;color:#1f2d3a\"><div style=\"font-family:Georgia,serif;font-size:1.3em\">Ihre Nachricht an das Praxisteam</div><div style=\"color:#374151;font-size:.95em;margin-top:6px\">Wir bearbeiten Ihre Anfrage innerhalb von zwei Werktagen.</div></div>"
+        },
+        {
+          "type": "radiogroup",
+          "name": "anWen",
+          "shortTitle": "AnWen",
+          "title": "Wen möchten Sie erreichen?",
+          "isRequired": true,
+          "colCount": 2,
+          "choices": [
+            {
+              "value": "Item1",
+              "text": "Ärztliches Team"
+            },
+            {
+              "value": "Item2",
+              "text": "Physiotherapie"
+            },
+            {
+              "value": "Item3",
+              "text": "Psychotherapie"
+            },
+            {
+              "value": "Item4",
+              "text": "Anmeldung"
+            }
+          ]
+        },
+        {
+          "type": "radiogroup",
+          "name": "anlass",
+          "shortTitle": "Anlass",
+          "title": "Worum geht es?",
+          "colCount": 0,
+          "choices": [
+            {
+              "value": "Item1",
+              "text": "Termin"
+            },
+            {
+              "value": "Item2",
+              "text": "Rezept"
+            },
+            {
+              "value": "Item3",
+              "text": "Befund"
+            },
+            {
+              "value": "Item5",
+              "text": "Sonstiges"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "name": "anlassSonst",
+          "shortTitle": "AnlassSonst",
+          "title": "Welches Anliegen haben Sie?",
+          "visibleIf": "{anlass} = 'Item5'"
+        }
+      ]
+    },
+    {
+      "name": "befinden",
+      "title": "2 - Ihr Befinden",
+      "elements": [
+        {
+          "type": "rating",
+          "name": "schmerzHeute",
+          "shortTitle": "SchmerzHeute",
+          "title": "Wie stark sind Ihre Schmerzen heute?",
+          "displayMode": "buttons",
+          "rateMin": 0,
+          "rateMax": 10,
+          "minRateDescription": "kein Schmerz",
+          "maxRateDescription": "stärkster vorstellbarer Schmerz"
+        },
+        {
+          "type": "rating",
+          "name": "befinden",
+          "shortTitle": "Befinden",
+          "title": "Wie geht es Ihnen insgesamt?",
+          "rateType": "smileys",
+          "scaleColorMode": "colored"
+        },
+        {
+          "type": "html",
+          "name": "hinweisStil",
+          "html": "<style>.sd-html .hinweisFett{font-weight:700;color:#1f2d3a}</style><div class=\"hinweisFett\">Schrift und Stärke per <style> nur mit dem Selektor .sd-html .klasse, sonst Inline-Style.</div>"
+        }
+      ]
+    },
+    {
+      "name": "kontakt",
+      "title": "3 - Ihre Kontaktdaten",
+      "elements": [
+        {
+          "type": "text",
+          "name": "$wfaPatientVorname$",
+          "shortTitle": "Vorname",
+          "title": "Vorname",
+          "isRequired": true
+        },
+        {
+          "type": "text",
+          "name": "$wfaPatientNachname$",
+          "shortTitle": "Nachname",
+          "title": "Nachname",
+          "isRequired": true,
+          "startWithNewLine": false
+        },
+        {
+          "type": "comment",
+          "name": "ergaenzung",
+          "shortTitle": "Ergaenzung",
+          "title": "Möchten Sie noch etwas ergänzen?",
+          "description": "Zum Beispiel, ob Sie ein Rezept abholen oder zugeschickt bekommen möchten.",
+          "descriptionLocation": "underInput"
+        }
+      ]
+    }
+  ],
+  "karteitextHtmlTemplate": "<p>Anfrage an: $[text('anWen')]$</p><p>Anlass: $[text('anlass')]$ $[text('anlassSonst')]$</p><p>Schmerz heute (NRS): $[text('schmerzHeute')]$</p><p>Befinden: $[text('befinden')]$</p><p>Ergänzung: $[text('ergaenzung')]$</p>"
+}

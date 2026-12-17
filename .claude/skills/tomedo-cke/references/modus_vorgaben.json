@@ -1,0 +1,88 @@
+{
+ "Aktionskette": {},
+ "Anhang": {
+  "numberOfLines": 10
+ },
+ "Auswahl": {
+  "auswahl": "1"
+ },
+ "BMI": {},
+ "Bauchumfang": {},
+ "Blutdruck": {},
+ "Checkbox": {
+  "alignment": 0
+ },
+ "Checkbox mit Text": {
+  "alignment": 0
+ },
+ "Datum": {},
+ "DatumGenerate v2": {},
+ "DatumMitNil": {},
+ "DatumMove": {},
+ "ELKG": {},
+ "Formular": {},
+ "Gestationsalter": {},
+ "Gruppe": {
+  "value": "1"
+ },
+ "Gruppe nicht editierbar": {
+  "auswahl": "0",
+  "value": "1"
+ },
+ "Hautfaltensumme": {},
+ "Hüftumfang": {},
+ "Knochenalter": {},
+ "Kopfumfang": {},
+ "Körperfettanteil": {},
+ "Körpertemperatur": {},
+ "LaufendeNummer": {},
+ "Mehrfachauswahl": {},
+ "Puls": {},
+ "Rückenfalte": {},
+ "Score nicht editierbar new": {
+  "auswahl": "1",
+  "digets": 0
+ },
+ "Skript-Knopf": {},
+ "SmED": {},
+ "Taille": {},
+ "Text": {
+  "alignment": 0
+ },
+ "Text nicht editierbar": {
+  "alignment": 0,
+  "auswahl": "1"
+ },
+ "Text zusammengesetzt nicht editierbar new": {
+  "auswahl": "1"
+ },
+ "TextLabel": {
+  "alignment": 0,
+  "auswahl": "1"
+ },
+ "Trennlinie": {},
+ "Trizepsfalte": {},
+ "Zahl": {
+  "alignment": 0,
+  "auswahl": "1",
+  "digets": 0
+ },
+ "Zahl mit Vorzeichen": {
+  "alignment": 0,
+  "auswahl": "1",
+  "digets": 0
+ },
+ "Zahl mit Vorzeichen nicht editierbar": {
+  "alignment": 0,
+  "auswahl": "1",
+  "digets": 0
+ },
+ "Zahl nicht editierbar": {
+  "alignment": 0,
+  "auswahl": "1"
+ },
+ "Zeit": {},
+ "Zeit Start&Stop": {},
+ "ZeitGenerate v2": {},
+ "leer": {}
+}

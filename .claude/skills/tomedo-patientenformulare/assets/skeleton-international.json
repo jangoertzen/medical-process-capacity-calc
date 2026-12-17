@@ -1,0 +1,69 @@
+{
+  "title": {
+    "default": "Erstkontakt",
+    "en": "First contact",
+    "es": "Primer contacto",
+    "it": "Primo contatto",
+    "fr": "Premier contact"
+  },
+  "karteitextHtmlTemplate": "<p>Erstkontakt (international ausgefüllt).</p><p>Anliegen: $[text('anliegen')]$</p><p>Sprache des Patienten: $[iif({sprache} == 'de', 'Deutsch', iif({sprache} == 'en', 'Englisch', iif({sprache} == 'es', 'Spanisch', iif({sprache} == 'it', 'Italienisch', 'Französisch'))))]$</p>",
+  "pages": [
+    {
+      "name": "Sprache",
+      "title": {
+        "default": "Sprache",
+        "en": "Language",
+        "es": "Idioma",
+        "it": "Lingua",
+        "fr": "Langue"
+      },
+      "elements": [
+        {
+          "type": "button-single-choice",
+          "name": "sprache",
+          "shortTitle": "sprache",
+          "title": {
+            "default": "Welche Sprache sprechen Sie bevorzugt?",
+            "en": "Which language do you prefer?",
+            "es": "¿Qué idioma prefiere?",
+            "it": "Quale lingua preferisce?",
+            "fr": "Quelle langue préférez-vous ?"
+          },
+          "isRequired": true,
+          "choices": [
+            { "value": "de", "text": { "default": "Deutsch", "en": "German", "es": "Alemán", "it": "Tedesco", "fr": "Allemand" } },
+            { "value": "en", "text": { "default": "Englisch", "en": "English", "es": "Inglés", "it": "Inglese", "fr": "Anglais" } },
+            { "value": "es", "text": { "default": "Spanisch", "en": "Spanish", "es": "Español", "it": "Spagnolo", "fr": "Espagnol" } },
+            { "value": "it", "text": { "default": "Italienisch", "en": "Italian", "es": "Italiano", "it": "Italiano", "fr": "Italien" } },
+            { "value": "fr", "text": { "default": "Französisch", "en": "French", "es": "Francés", "it": "Francese", "fr": "Français" } }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Anliegen",
+      "title": {
+        "default": "Ihr Anliegen",
+        "en": "Your request",
+        "es": "Su consulta",
+        "it": "La sua richiesta",
+        "fr": "Votre demande"
+      },
+      "elements": [
+        {
+          "type": "comment",
+          "name": "anliegen",
+          "shortTitle": "anliegen",
+          "title": {
+            "default": "Bitte beschreiben Sie kurz Ihr Anliegen.",
+            "en": "Please briefly describe your request.",
+            "es": "Por favor, describa brevemente su consulta.",
+            "it": "La preghiamo di descrivere brevemente la sua richiesta.",
+            "fr": "Veuillez décrire brièvement votre demande."
+          },
+          "isRequired": true
+        }
+      ]
+    }
+  ]
+}
