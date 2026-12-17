@@ -1,0 +1,91 @@
+{
+  "_kommentar": "Fertige expression-Elemente fuer die Standard-Scores. Copy-paste in eine Page. Voraussetzung: die referenzierten Frage-Elemente existieren mit den dort genannten Namen.",
+
+  "vkorff": {
+    "type": "expression",
+    "name": "vkorff",
+    "shortTitle": "vkorff",
+    "title": "von Korff Grad (0-4)",
+    "visible": false,
+    "expression": "sum(iif({schmerzintensität} < \"1\", \"0\", iif({schmerzintensität} < \"50\", \"1\", \"2\")), iif({disability-punkte} < \"3\", \"0\", iif({disability-punkte} < \"5\", \"1\", \"2\")))",
+    "_voraussetzung": "schmerzintensität (0-100), disability-punkte (0-6)"
+  },
+
+  "schmerzintensität_aus_matrix": {
+    "type": "expression",
+    "name": "schmerzintensität",
+    "shortTitle": "schmerzintensität",
+    "title": "Charakteristische Schmerzintensität (0-100)",
+    "visible": false,
+    "expression": "avg(wert(\"schmerz-vkorff.Zeile1\"), wert(\"schmerz-vkorff.Zeile2\"), wert(\"schmerz-vkorff.Zeile3\")) * 10",
+    "_voraussetzung": "Matrix 'schmerz-vkorff' mit 3 Zeilen (Zeile1/2/3) und Spalten 0-10 (Spalte1=1 ... Spalte10=10, Spalte11=0)"
+  },
+
+  "disability_score": {
+    "type": "expression",
+    "name": "disability-score",
+    "shortTitle": "disability-score",
+    "title": "Disability-Score (0-100)",
+    "visible": false,
+    "expression": "avg(wert(\"stärke-arbeit\"), wert(\"stärke-einschränk\"), wert(\"stärke-freizeit\")) * 10",
+    "_voraussetzung": "Drei Items 'stärke-arbeit', 'stärke-einschränk', 'stärke-freizeit' jeweils 0-10"
+  },
+
+  "disability_punkte": {
+    "type": "expression",
+    "name": "disability-punkte",
+    "shortTitle": "disability-punkte",
+    "title": "Disability-Punkte (0-6)",
+    "visible": false,
+    "expression": "sum(wert(\"anz-autage\"), iif({disability-score} < \"30\", \"0\", iif({disability-score} < \"50\", \"1\", iif({disability-score} < \"70\", \"2\", \"3\"))))",
+    "_voraussetzung": "AU-Tage als Item 'anz-autage' (0-3 Skala) und disability-score (siehe oben)"
+  },
+
+  "phq9": {
+    "type": "expression",
+    "name": "phq9",
+    "shortTitle": "phq9",
+    "title": "PHQ-9 Summenwert (0-27)",
+    "visible": false,
+    "expression": "sum(wert(\"phq1\"), wert(\"phq2\"), wert(\"phq3\"), wert(\"phq4\"), wert(\"phq5\"), wert(\"phq6\"), wert(\"phq7\"), wert(\"phq8\"), wert(\"phq9\"))",
+    "_voraussetzung": "9 radiogroup-Items phq1..phq9 jeweils mit choices.value 0/1/2/3"
+  },
+
+  "gad7": {
+    "type": "expression",
+    "name": "gad7",
+    "shortTitle": "gad7",
+    "title": "GAD-7 Summenwert (0-21)",
+    "visible": false,
+    "expression": "sum(wert(\"gad1\"), wert(\"gad2\"), wert(\"gad3\"), wert(\"gad4\"), wert(\"gad5\"), wert(\"gad6\"), wert(\"gad7\"))",
+    "_voraussetzung": "7 radiogroup-Items gad1..gad7 jeweils mit choices.value 0/1/2/3"
+  },
+
+  "dass_depression": {
+    "type": "expression",
+    "name": "dass-depression",
+    "shortTitle": "dassDepression",
+    "title": "DASS-21 Depression",
+    "visible": false,
+    "expression": "sum(wert(\"dass3\"), wert(\"dass5\"), wert(\"dass10\"), wert(\"dass13\"), wert(\"dass16\"), wert(\"dass17\"), wert(\"dass21\")) * 2",
+    "_voraussetzung": "21 radiogroup-Items dass1..dass21 jeweils mit choices.value 0/1/2/3"
+  },
+
+  "dass_angst": {
+    "type": "expression",
+    "name": "dass-angst",
+    "shortTitle": "dassAngst",
+    "title": "DASS-21 Angst",
+    "visible": false,
+    "expression": "sum(wert(\"dass2\"), wert(\"dass4\"), wert(\"dass7\"), wert(\"dass9\"), wert(\"dass15\"), wert(\"dass19\"), wert(\"dass20\")) * 2"
+  },
+
+  "dass_stress": {
+    "type": "expression",
+    "name": "dass-stress",
+    "shortTitle": "dassStress",
+    "title": "DASS-21 Stress",
+    "visible": false,
+    "expression": "sum(wert(\"dass1\"), wert(\"dass6\"), wert(\"dass8\"), wert(\"dass11\"), wert(\"dass12\"), wert(\"dass14\"), wert(\"dass18\")) * 2"
+  }
+}

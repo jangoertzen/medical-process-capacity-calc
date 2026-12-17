@@ -1,0 +1,40 @@
+{
+  "title": "Kontaktanfrage",
+  "completedHtml": "<h3>Ihre Angaben wurden erfolgreich übermittelt.</h3><p>Wir melden uns innerhalb von zwei Werktagen bei Ihnen zurück.</p>",
+  "karteitextHtmlTemplate": "<p>Kontaktanfrage über die Website.</p><p>Anliegen: $[text('anliegen')]$</p><p>$[iif({rueckruf-erwuenscht} == true, 'Rückruf gewünscht — bevorzugte Zeit: ', '')]$$[text('rueckruf-zeit')]$</p>",
+  "pages": [
+    {
+      "name": "Kontakt",
+      "title": "Ihre Kontaktanfrage",
+      "elements": [
+        {
+          "type": "html",
+          "name": "intro",
+          "html": "<p>Bitte beschreiben Sie kurz Ihr Anliegen.</p>"
+        },
+        {
+          "type": "comment",
+          "name": "anliegen",
+          "shortTitle": "anliegen",
+          "title": "Ihr Anliegen",
+          "placeholder": "Bitte beschreiben Sie Ihr Anliegen in eigenen Worten.",
+          "isRequired": true
+        },
+        {
+          "type": "boolean",
+          "name": "rueckruf-erwuenscht",
+          "shortTitle": "rueckrufErwuenscht",
+          "title": "Möchten Sie einen Rückruf?"
+        },
+        {
+          "type": "text",
+          "name": "rueckruf-zeit",
+          "shortTitle": "rueckrufZeit",
+          "title": "Bevorzugte Rückrufzeit",
+          "placeholder": "z. B. werktags 9–12 Uhr",
+          "visibleIf": "{rueckruf-erwuenscht} = true"
+        }
+      ]
+    }
+  ]
+}

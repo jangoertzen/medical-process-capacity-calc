@@ -1,0 +1,19 @@
+{
+  "kuerzel": "TESTCKE2",
+  "name": "Test CKE 2 (Claude)",
+  "hintergrundfarbe": "#CCE5FF",
+  "popover_breite": 700,
+  "popover_hoehe": 600,
+  "karteitext": "Schmerz $[nrs]$/10, Ort: $[ort]$",
+  "felder": [
+    {"art": "Gruppe", "anzeige": "Schmerz", "variable": "g_schmerz", "felder": [
+      {"art": "Zahl", "anzeige": "NRS", "variable": "nrs", "nachkommastellen": 0, "tooltip": "0 = kein Schmerz, 10 = stärkster vorstellbarer", "pflicht": true, "im_karteitext": "wenn nicht leer ohne anzeigename"},
+      {"art": "Mehrfachauswahl", "anzeige": "Ort", "variable": "ort", "werte": ["Kopf", "Nacken", "Rücken"], "farbe": "#66FFFF", "im_karteitext": "wenn nicht leer ohne anzeigename"},
+      {"art": "Auswahl", "anzeige": "Verlauf", "variable": "verlauf", "werte": ["besser", "gleich", "schlechter"]}
+    ]},
+    {"art": "Trennlinie"},
+    {"art": "Datum, das auch leer bleiben kann", "anzeige": "Nächster Termin", "variable": "wv_datum", "im_karteitext": "wenn nicht leer"},
+    {"art": "Textfeld", "anzeige": "Bemerkung", "variable": "bemerkung", "zeilen": 3, "vorauswahl": "keine"},
+    {"art": "Kontrollkästchen", "anzeige": "Erledigt", "variable": "erledigt", "im_karteitext": "nur anzeigename wenn nicht leer"}
+  ]
+}

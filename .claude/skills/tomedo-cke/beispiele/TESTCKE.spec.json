@@ -1,0 +1,15 @@
+{
+  "kuerzel": "TESTCKE",
+  "name": "Test CKE (Claude)",
+  "textfarbe": "#000000",
+  "hintergrundfarbe": "#CCE5FF",
+  "in_toolbar": false,
+  "sichtbar": true,
+  "felder": [
+    {"art": "Mehrfachauswahl", "anzeige": "Schmerzort", "werte": ["Kopf", "Nacken", "Rücken", "Knie"], "farbe": "#66FFFF"},
+    {"art": "Textfeld", "anzeige": "Bemerkung", "variable": "bemerkung", "zeilen": 3},
+    {"art": "Kontrollkästchen", "anzeige": "Erledigt"},
+    {"art": "Trennlinie"},
+    {"art": "Textfeld", "anzeige": "Freitext"}
+  ]
+}
